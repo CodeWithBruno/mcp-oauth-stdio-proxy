@@ -30,7 +30,7 @@ class _MockOAuthState:
 
 def _start_mock_token_server(state: _MockOAuthState) -> tuple[ThreadingHTTPServer, str]:
     class TokenHandler(BaseHTTPRequestHandler):
-        def do_POST(self) -> None:  # noqa: N802
+        def do_POST(self) -> None:
             length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(length).decode("utf-8")
             form = parse_qs(raw)
@@ -76,7 +76,7 @@ def _start_mock_token_server(state: _MockOAuthState) -> tuple[ThreadingHTTPServe
             self.end_headers()
             self.wfile.write(data)
 
-        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        def log_message(self, format: str, *args: object) -> None:
             return
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), TokenHandler)

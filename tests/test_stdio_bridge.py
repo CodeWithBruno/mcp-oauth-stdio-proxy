@@ -20,7 +20,7 @@ from mcp_oauth_stdio_proxy.transport import HttpMcpUpstream
 
 def _start_echo_mcp_server() -> tuple[ThreadingHTTPServer, str]:
     class Handler(BaseHTTPRequestHandler):
-        def do_POST(self) -> None:  # noqa: N802
+        def do_POST(self) -> None:
             length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(length).decode("utf-8")
             msg = json.loads(raw)
@@ -38,7 +38,7 @@ def _start_echo_mcp_server() -> tuple[ThreadingHTTPServer, str]:
             self.end_headers()
             self.wfile.write(reply)
 
-        def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        def log_message(self, format: str, *args: object) -> None:
             return
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -78,17 +78,12 @@ class TestStdioBridge(unittest.TestCase):
             upstream = HttpMcpUpstream(config, OAuthClient(config, store))
 
             stdin = io.StringIO(
-                "\n".join(
-                    [
-                        "",
-                        '{"jsonrpc":"2.0","id":1,"method":"initialize"}',
-                        '{"jsonrpc":"2.0","method":"notifications/initialized"}',
-                        "{bad json",
-                        "[1,2,3]",
-                        '{"jsonrpc":"2.0","id":2,"method":"tools/list"}',
-                    ]
-                )
-                + "\n"
+                "\n"
+                '{"jsonrpc":"2.0","id":1,"method":"initialize"}\n'
+                '{"jsonrpc":"2.0","method":"notifications/initialized"}\n'
+                "{bad json\n"
+                "[1,2,3]\n"
+                '{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n'
             )
             stdout = io.StringIO()
             stderr = io.StringIO()

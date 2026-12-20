@@ -243,7 +243,7 @@ class LoopbackCallbackServer:
         state = self._state
 
         class CallbackHandler(BaseHTTPRequestHandler):
-            def do_GET(self) -> None:  # noqa: N802
+            def do_GET(self) -> None:
                 parsed = urlparse(self.path)
                 if parsed.path != state.expected_path:
                     self._send_text(404, "Not found.")
@@ -289,12 +289,12 @@ class LoopbackCallbackServer:
                 self.end_headers()
                 self.wfile.write(body)
 
-            def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+            def log_message(self, format: str, *args: object) -> None:
                 return
 
         return CallbackHandler
 
-    def __enter__(self) -> LoopbackCallbackServer:
+    def __enter__(self) -> LoopbackCallbackServer:  # noqa: PYI034
         server = HTTPServer((self._host, self._requested_port), self._make_handler())
         server.timeout = 0.2
         self._server = server

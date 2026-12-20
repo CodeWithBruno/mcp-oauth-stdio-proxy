@@ -51,9 +51,7 @@ def parse_sse_json_rpc(body: str, expected_id: Any = None) -> dict[str, Any] | N
         if line.startswith(":"):
             continue
         if line.startswith("data:"):
-            value = line[5:]
-            if value.startswith(" "):
-                value = value[1:]
+            value = line[5:].removeprefix(" ")
             current_data.append(value)
 
     if current_data:

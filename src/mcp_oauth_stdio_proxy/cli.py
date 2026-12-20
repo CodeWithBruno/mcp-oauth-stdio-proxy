@@ -11,7 +11,12 @@ from collections.abc import Sequence
 
 from .config import ConfigError, ProxyConfig
 from .oauth import LoopbackCallbackServer, OAuthClient, OAuthError
-from .pkce import build_authorization_url, derive_code_challenge, generate_code_verifier, generate_state
+from .pkce import (
+    build_authorization_url,
+    derive_code_challenge,
+    generate_code_verifier,
+    generate_state,
+)
 from .stdio_bridge import StdioMcpBridge
 from .token_store import FileTokenStore, TokenStoreError
 from .transport import HttpMcpUpstream
